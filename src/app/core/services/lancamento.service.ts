@@ -24,3 +24,4 @@ export class LancamentoService {
     return this.http.delete<LancamentoResponse>(`${this.baseUrl}/${id}`);
   }
 }
+

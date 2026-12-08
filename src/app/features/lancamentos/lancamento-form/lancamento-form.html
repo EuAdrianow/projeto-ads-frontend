@@ -3,7 +3,7 @@
     <label class="form-label">Descrição</label>
     <input class="form-control" formControlName="descricao">
     @if (formulario.controls.descricao.touched && formulario.controls.descricao.invalid) {
-    <small class="text-danger">Informe de 3 a 200 caracteres.</small>
+      <small class="text-danger">Informe de 3 a 200 caracteres.</small>
     }
   </div>
   <div class="col-md-3">
@@ -19,7 +19,7 @@
     <select class="form-select" formControlName="categoriaId">
       <option [ngValue]="null">Selecione</option>
       @for (c of categoriasAtivas(); track c.id) {
-      <option [ngValue]="c.id">{{ c.descricao }} ({{ c.tipo }})</option>
+        <option [ngValue]="c.id">{{ c.descricao }} ({{ c.tipo }})</option>
       }
     </select>
   </div>

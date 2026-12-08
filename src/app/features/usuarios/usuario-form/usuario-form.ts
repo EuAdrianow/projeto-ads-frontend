@@ -33,11 +33,11 @@ import { ApiErrorService } from '../../../core/services/api-error';
 })
 export class UsuarioForm implements OnInit {
 
-    private apiError = inject(ApiErrorService);
     private fb = inject(FormBuilder);
     private service = inject(UsuarioService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
+    private apiError = inject(ApiErrorService);
 
     id = signal<number | null>(null);
 
@@ -61,7 +61,7 @@ export class UsuarioForm implements OnInit {
         ]],
 
         senha: ['', [
-            Validators.minLength(5)
+            Validators.minLength(8)
         ]],
 
         perfil: [
@@ -106,15 +106,13 @@ export class UsuarioForm implements OnInit {
                 });
                 this.carregando.set(false);
             },
-error: erro => {
-
-    this.erro.set(
-        this.apiError.mensagem(erro)
-    );
-
-    this.salvando.set(false);
-
-}
+            error: () => {
+                this.erro.set(
+                    'Usuário não encontrado.'
+                );
+                this.carregando.set(false);
+                this.form.disable();
+            }
         });
     }
 
@@ -150,15 +148,12 @@ error: erro => {
                 this.salvando.set(false);
                 this.router.navigate(['/usuarios']);
             },
-error: erro => {
-
-    this.erro.set(
-        this.apiError.mensagem(erro)
-    );
-
-    this.salvando.set(false);
-
-}
+            error: erro => {
+                this.erro.set(
+                    this.apiError.mensagem(erro)
+                );
+                this.salvando.set(false);
+            }
         });
     }
 }

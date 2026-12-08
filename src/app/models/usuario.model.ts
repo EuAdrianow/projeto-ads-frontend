@@ -17,4 +17,4 @@ export interface UsuarioRequest {
     senha?: string;
     perfil: Perfil;
 
-}   
+}

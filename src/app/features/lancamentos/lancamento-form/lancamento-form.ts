@@ -13,31 +13,33 @@ import { LancamentoRequest, LancamentoResponse } from '../../../models/lancament
 })
 
 export class LancamentoForm implements OnInit {
-  lancamento = input<LancamentoResponse|null>(null);
+  lancamento = input<LancamentoResponse | null>(null);
   salvou = output<void>();
   cancelou = output<void>();
   categorias = signal<Categoria[]>([]);
   erro = signal('');
   salvando = signal(false);
 
-categoriasAtivas = computed(() =>
+  categoriasAtivas = computed(() =>
     this.categorias().filter(
         categoria => categoria.ativa
     )
-);
- 
+  );
+  
   formulario = new FormGroup({
-    descricao: new FormControl('', {nonNullable:true,
-      validators:[Validators.required, Validators.minLength(3), Validators.maxLength(200)]}),
+    descricao: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(3), Validators.maxLength(200)]
+    }),
     valor: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
-    dataLancamento: new FormControl('', {nonNullable:true, validators:[Validators.required]}),
+    dataLancamento: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     observacao: new FormControl(''),
     categoriaId: new FormControl<number | null>(null, [Validators.required])
   });
- 
+
   constructor(private categoriasService: CategoriaService,
-              private lancamentosService: LancamentoService) {
-    effect(()=>{
+    private lancamentosService: LancamentoService) {
+    effect(() => {
       const lancamento = this.lancamento();
       this.erro.set('');
       this.formulario.reset(lancamento ? {
@@ -46,7 +48,7 @@ categoriasAtivas = computed(() =>
         dataLancamento: lancamento.dataLancamento,
         categoriaId: lancamento.categoriaId,
         valor: lancamento.valor
-      }:{
+      } : {
         descricao: "",
         observacao: "",
         dataLancamento: "",
@@ -55,14 +57,14 @@ categoriasAtivas = computed(() =>
       })
     })
   }
- 
+
   ngOnInit(): void {
     this.categoriasService.listar().subscribe({
       next: dados => this.categorias.set(dados),
       error: () => this.erro.set('Falha ao carregar categorias.')
     });
   }
- 
+
   salvar(): void {
     if (this.formulario.invalid) { this.formulario.markAllAsTouched(); return; }
     const v = this.formulario.getRawValue();
@@ -73,7 +75,7 @@ categoriasAtivas = computed(() =>
       observacao: v.observacao || null, categoriaId: v.categoriaId!
     };
     this.salvando.set(true); this.erro.set('');
-    if (lancamento===null){
+    if (lancamento === null) {
       this.lancamentosService.cadastrar(dados).subscribe({
         next: () => {
           this.salvando.set(false);
@@ -88,7 +90,7 @@ categoriasAtivas = computed(() =>
       });
     } else {
       const l = this.lancamento();
-      this.lancamentosService.atualizar(l?.id || 0,dados).subscribe({
+      this.lancamentosService.atualizar(l?.id || 0, dados).subscribe({
         next: () => {
           this.salvando.set(false);
           this.formulario.reset();

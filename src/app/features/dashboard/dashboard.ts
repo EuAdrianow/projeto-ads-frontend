@@ -11,11 +11,11 @@ import {
     DecimalPipe
 } from '@angular/common';
 
-import { DashboardService } from '../../core/services/dashboard';
 
 import {
     Dashboard as DashboardDados
 } from '../../models/dashboard.model';
+import { DashboardService } from '../../core/services/dashboard';
 
 @Component({
     selector: 'app-dashboard',
