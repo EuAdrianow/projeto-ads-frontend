@@ -4,10 +4,7 @@
 </header>
 <div class="row g-4">
   <section class="col-12 col-lg-5">
-    <app-categoria-form
-      [categoria]="categoriaSelecionada"
-      (salvou)="aoSalvar()"
-      (cancelou)="aoCancelar()" />
+    <app-categoria-form [categoria]="categoriaSelecionada" (salvou)="aoSalvar()" (cancelou)="aoCancelar()" />
   </section>
   <section class="col-12 col-lg-7">
     <div class="card border-0 shadow-sm">
@@ -15,12 +12,7 @@
         <h2 class="h5 mb-3">Categorias cadastradas</h2>
         <div class="mb-3">
           <label for="filtro" class="form-label">Filtrar por tipo</label>
-          <select
-            id="filtro"
-            class="form-select"
-            [value]="filtroTipo()"
-            (change)="alterarFiltro($event)"
-          >
+          <select id="filtro" class="form-select" [value]="filtroTipo()" (change)="alterarFiltro($event)">
             <option value="TODOS">Todos</option>
             <option value="RECEITA">Receitas</option>
             <option value="DESPESA">Despesas</option>
@@ -29,25 +21,31 @@
         <div class="table-responsive">
           <table class="table table-striped align-middle">
             <thead>
-              <tr><th>Descrição</th><th>Tipo</th><th>Situação</th><th>Ações</th></tr>
+              <tr>
+                <th>Descrição</th>
+                <th>Tipo</th>
+                <th>Situação</th>
+                <th>Ações</th>
+              </tr>
             </thead>
             <tbody>
               @for (categoria of categoriasFiltradas(); track categoria.id) {
-                <tr>
-                  <td>{{ categoria.descricao }}</td>
-                  <td>{{ categoria.tipo === 'RECEITA' ? 'Receita' : 'Despesa' }}</td>
-                  <td>{{ categoria.ativa ? 'Ativa' : 'Inativa' }}</td>
-                  <td>
-                    <button type="button" class="btn btn-sm btn-outline-primary me-2"
-                      (click)="editar(categoria)">Editar</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary"
-                      (click)="alterarSituacao(categoria)">
-                      {{ categoria.ativa ? 'Inativar' : 'Ativar' }}
-                    </button>
-                  </td>
-                </tr>
+              <tr>
+                <td>{{ categoria.descricao }}</td>
+                <td>{{ categoria.tipo === 'RECEITA' ? 'Receita' : 'Despesa' }}</td>
+                <td>{{ categoria.ativa ? 'Ativa' : 'Inativa' }}</td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-outline-primary me-2"
+                    (click)="editar(categoria)">Editar</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" (click)="alterarSituacao(categoria)">
+                    {{ categoria.ativa ? 'Inativar' : 'Ativar' }}
+                  </button>
+                </td>
+              </tr>
               } @empty {
-                <tr><td colspan="4" class="text-center text-secondary py-4">Nenhuma categoria cadastrada.</td></tr>
+              <tr>
+                <td colspan="4" class="text-center text-secondary py-4">Nenhuma categoria cadastrada.</td>
+              </tr>
               }
             </tbody>
           </table>
@@ -56,4 +54,3 @@
     </div>
   </section>
 </div>
-
